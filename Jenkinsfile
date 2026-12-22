@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER = 'VOTRE_DOCKERHUB_USER'
+        DOCKERHUB_USER = 'hosayni'
         IMAGE_NAME     = "${DOCKERHUB_USER}/backend"
         BRANCH_TAG     = "${env.BRANCH_NAME ?: 'main'}".replaceAll('[^a-zA-Z0-9._-]', '-')
         IMAGE_TAG      = "${BRANCH_TAG}-${env.GIT_COMMIT ?: 'local'}"
