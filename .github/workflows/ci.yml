@@ -40,3 +40,15 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/backend:${{ github.ref_name }}-${{ github.sha }}
             ${{ secrets.DOCKERHUB_USERNAME }}/backend:latest
+
+      - name: Trigger Global Deployment (infra-deploy-repo)
+        if: github.event_name == 'push' && env.HAS_TOKEN == 'true'
+        env:
+          HAS_TOKEN: ${{ secrets.DEPLOY_TRIGGER_TOKEN != '' }}
+          GH_PAT: ${{ secrets.DEPLOY_TRIGGER_TOKEN }}
+        run: |
+          curl -sf -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_PAT" \
+            https://api.github.com/repos/hosayni/tp-devops-infra-deploy-repo/dispatches \
+            -d '{"event_type":"deploy-app","client_payload":{"service":"backend","sha":"${{ github.sha }}"}}'
